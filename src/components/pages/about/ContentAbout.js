@@ -6,7 +6,7 @@ const ContentAbout = () => {
   return (
     <div
       style={{
-        fontFamily: "Recursive",
+        fontFamily: "var(--font-primary)",
         position: "absolute",
         marginTop: "20px",
         marginLeft: "20px",
@@ -15,8 +15,8 @@ const ContentAbout = () => {
         userSelect: "none",
       }}
     >
-      <h2 style={{ color: "rgba(61, 61, 61, 0.82)" }}>{ABOUT_CONTENT.title}</h2>
-      <div style={{ lineHeight: 1.6, color: "rgba(61, 61, 61, 0.72)" }}>
+      <h2 style={{ color: "var(--color-text-primary)" }}>{ABOUT_CONTENT.title}</h2>
+      <div style={{ lineHeight: 1.6, color: "var(--color-text-secondary)" }}>
         {`${ABOUT_CONTENT.desc} ${ABOUT_CONTENT.contact}`}
       </div>
 

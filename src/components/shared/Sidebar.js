@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { CSSTransition } from "react-transition-group";
-import { useDispatch } from "react-redux";
 
-import { selectNav } from "../../actions";
+import { NAV_ITEMS, NAV_KEYS } from "../../constants/navigation";
+import { useNavigation } from "../../context/NavigationContext";
 import "../../style/Sidebar.css";
 
 const Sidebar = ({ canvasReady = true }) => {
-  const dispatch = useDispatch();
+  const { setNav } = useNavigation();
 
-  const [onSelect, setOnSelect] = useState("Home");
+  const [onSelect, setOnSelect] = useState(NAV_KEYS.HOME);
   const [onMenu, setOnMenu] = useState("");
   const [icon, setIcon] = useState(false);
   const [first, setFirst] = useState(false);
@@ -23,7 +23,7 @@ const Sidebar = ({ canvasReady = true }) => {
     return () => clearTimeout(timer);
   }, [canvasReady]);
 
-  const menus = ["Home", "Experience", "Projects", "About Me"].map((menu) => {
+  const menus = NAV_ITEMS.map((menu) => {
     return (
       <div
         key={menu}
@@ -46,7 +46,7 @@ const Sidebar = ({ canvasReady = true }) => {
 
             setTimeout(() => {
               setOnSelect(menu);
-              dispatch(selectNav(menu));
+              setNav(menu);
             }, 500);
           }
         }}
@@ -54,7 +54,7 @@ const Sidebar = ({ canvasReady = true }) => {
         <span
           className={`card-text ${
             menu === onMenu && onSelect !== onMenu ? "moving-left" : ""
-          } ${menu === "About Me" ? "card-text-nowrap" : ""}`}
+          } ${menu === NAV_KEYS.ABOUT ? "card-text-nowrap" : ""}`}
         >
           {menu}
         </span>
@@ -67,11 +67,9 @@ const Sidebar = ({ canvasReady = true }) => {
   });
 
   return (
-    <>
-      <CSSTransition in={first} timeout={4300} classNames="first" unmountOnExit>
-        <div className="container-card">{menus}</div>
-      </CSSTransition>
-    </>
+    <CSSTransition in={first} timeout={4300} classNames="first" unmountOnExit>
+      <div className="container-card">{menus}</div>
+    </CSSTransition>
   );
 };
 

@@ -11,10 +11,8 @@ const DialProj = ({ header, data }) => {
       height={data?.height}
       mobileHeight={data?.mobileHeight}
     >
-      <h2 style={{ color: "rgba(61, 61, 61, 0.82)" }}>{header}</h2>
-      <h4 style={{ color: "rgba(61, 61, 61, 0.79)" }}>
-        {`Stacks: ${data.stacks}`}
-      </h4>
+      <h2 className="dialog-title">{header}</h2>
+      <h4 className="dialog-stacks">{`Stacks: ${data.stacks}`}</h4>
       <div style={{ height: "180px" }}>
         <img
           style={{
@@ -28,47 +26,18 @@ const DialProj = ({ header, data }) => {
           alt={`${header} preview`}
         />
       </div>
-      <p
-        style={{
-          color: "rgba(61, 61, 61, 0.70)",
-          marginLeft: "98px",
-          marginBottom: "-5px",
-          fontSize: "11px",
-        }}
-      >
-        (Click the image for clarity)
-      </p>
+      <p className="dialog-caption">(Click the image for clarity)</p>
 
-      <h3 style={{ color: "rgba(61, 61, 61, 0.82)", marginBottom: "-5px" }}>
-        Descriptions
-      </h3>
-      <p
-        style={{
-          lineHeight: 1.1,
-          color: "rgba(61, 61, 61, 0.62)",
-          fontSize: "13px",
-        }}
-      >
-        {data.descriptions}
-      </p>
-      <h3 style={{ color: "rgba(61, 61, 61, 0.82)", marginBottom: "-8px" }}>
+      <h3 className="dialog-section-heading">Descriptions</h3>
+      <p className="dialog-body">{data.descriptions}</p>
+      <h3 className="dialog-section-heading" style={{ marginBottom: "-8px" }}>
         Features
       </h3>
-      <p
-        style={{
-          lineHeight: 1.1,
-          color: "rgba(61, 61, 61, 0.62)",
-          fontSize: "13px",
-        }}
-      >
-        {data.features}
-      </p>
+      <p className="dialog-body">{data.features}</p>
 
       <div
-        style={{
-          marginLeft: "255px",
-          marginTop: header === "15-Puzzle Solver" ? "30px" : "25px",
-        }}
+        className="dialog-footer-action"
+        style={header === "15-Puzzle Solver" ? { marginTop: "30px" } : undefined}
       >
         <Logo
           text={githubLogo?.text || "Github"}

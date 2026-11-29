@@ -1,0 +1,81 @@
+:root {
+  --font-primary: "Recursive", sans-serif;
+  --color-bg-page: #eeeeee;
+  --color-surface: #ffffff;
+  --color-hero: rgba(81, 81, 81, 0.94);
+  --color-text-primary: rgba(61, 61, 61, 0.82);
+  --color-text-strong: rgba(61, 61, 61, 0.79);
+  --color-text-secondary: rgba(61, 61, 61, 0.72);
+  --color-text-caption: rgba(61, 61, 61, 0.7);
+  --color-text-muted: rgba(61, 61, 61, 0.62);
+  --color-text-subtle: rgba(61, 61, 61, 0.52);
+  --shadow-canvas: 0px 8px 45px 0 rgba(31, 31, 31, 0.15);
+  --radius-canvas: 20px;
+  --radius-dialog: 14px;
+}
+
+.dialog-title {
+  color: var(--color-text-primary);
+}
+
+.dialog-stacks {
+  color: var(--color-text-strong);
+}
+
+.dialog-section-heading {
+  color: var(--color-text-primary);
+  margin-bottom: -5px;
+}
+
+.dialog-body {
+  line-height: 1.1;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.dialog-bullets {
+  margin-top: 8px;
+  padding-left: 18px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.dialog-caption {
+  color: var(--color-text-caption);
+  margin-left: 98px;
+  margin-bottom: -5px;
+  font-size: 11px;
+}
+
+.dialog-footer-action {
+  margin-left: 255px;
+  margin-top: 25px;
+}
+
+.dialog-pagination {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  user-select: none;
+}
+
+.dialog-pagination-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.dialog-pagination-btn:disabled {
+  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+}

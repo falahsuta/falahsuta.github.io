@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import { CSSTransition, SwitchTransition } from "react-transition-group";
-import { useDispatch, useSelector } from "react-redux";
 
-import { selectNav } from "./actions";
+import { NAV_KEYS, NAV_ITEMS } from "./constants/navigation";
+import { useNavigation } from "./context/NavigationContext";
 import { useCanvasFadeIn, useHeroAnimation } from "./hooks";
 import MobileSidebar from "./components/shared/mobile/MobileSidebar";
 import MobileHome from "./components/pages/home/mobile/MobileHome";
@@ -14,28 +14,18 @@ import "./style/mobile/mobile.css";
 const MOBILE_CANVAS_FADE_MS = 500;
 
 const MobileApp = () => {
-  const dispatch = useDispatch();
-  const nav = useSelector((state) => state.nav);
+  const { nav } = useNavigation();
 
   const pageRef = useRef(null);
   const { canvasVisible, canvasReady } = useCanvasFadeIn(MOBILE_CANVAS_FADE_MS);
 
-  const navKey = useMemo(() => {
-    if (!nav) return "Home";
-    if (nav === "About Me") return "About Me";
-    if (nav === "Experience") return "Experience";
-    if (nav === "Projects") return "Projects";
-    return "Home";
-  }, [nav]);
-
-  useEffect(() => {
-    if (!nav) {
-      dispatch(selectNav("Home"));
-    }
-  }, [dispatch, nav]);
+  const navKey = useMemo(
+    () => (NAV_ITEMS.includes(nav) ? nav : NAV_KEYS.HOME),
+    [nav]
+  );
 
   useHeroAnimation({
-    enabled: canvasReady && navKey === "Home",
+    enabled: canvasReady && navKey === NAV_KEYS.HOME,
     titleSelector: ".m-letter",
     subtitleSelector: ".ml12 .m-lettera",
   });
@@ -53,10 +43,10 @@ const MobileApp = () => {
               unmountOnExit
             >
               <div ref={pageRef} className="m-pageHost">
-                {navKey === "Home" && canvasReady && <MobileHome />}
-                {navKey === "Experience" && <MobileExperience />}
-                {navKey === "Projects" && <MobileProjects />}
-                {navKey === "About Me" && <MobileAbout />}
+                {navKey === NAV_KEYS.HOME && canvasReady && <MobileHome />}
+                {navKey === NAV_KEYS.EXPERIENCE && <MobileExperience />}
+                {navKey === NAV_KEYS.PROJECTS && <MobileProjects />}
+                {navKey === NAV_KEYS.ABOUT && <MobileAbout />}
               </div>
             </CSSTransition>
           </SwitchTransition>

@@ -36,10 +36,10 @@ const Logo = (props) => {
         className="vert-move1"
         style={{
           color: props.mobile
-            ? "rgba(61, 61, 61, 0.62)"
+            ? "var(--color-text-muted)"
             : isShown
-            ? "rgba(61, 61, 61, 0.82)"
-            : "rgba(61, 61, 61, 0.52)",
+            ? "var(--color-text-primary)"
+            : "var(--color-text-subtle)",
           userSelect: "none",
           width: "70px",
           height: "20px",

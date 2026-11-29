@@ -1,26 +1,19 @@
-import React, { useMemo } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import React from "react";
 
-import { selectNav } from "../../../actions";
+import { NAV_ITEMS } from "../../../constants/navigation";
+import { useNavigation } from "../../../context/NavigationContext";
 
 const MobileSidebar = () => {
-  const dispatch = useDispatch();
-  const nav = useSelector((state) => state.nav);
-  const menus = useMemo(
-    () => ["Home", "Experience", "Projects", "About Me"],
-    []
-  );
+  const { nav, setNav } = useNavigation();
 
   return (
     <div className="m-menuGrid">
-      {menus.map((menu) => (
+      {NAV_ITEMS.map((menu) => (
         <button
           key={menu}
           type="button"
           className={`m-menuItem ${nav === menu ? "is-selected" : ""}`}
-          onClick={() => {
-            dispatch(selectNav(menu));
-          }}
+          onClick={() => setNav(menu)}
         >
           {menu}
         </button>

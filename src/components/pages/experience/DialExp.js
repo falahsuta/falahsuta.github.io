@@ -12,39 +12,17 @@ const DialExp = ({ header, data }) => {
       height={data?.height}
       mobileHeight={data?.mobileHeight}
     >
-      <h2 style={{ color: "rgba(61, 61, 61, 0.82)" }}>
-        My Experience in {header}
-      </h2>
-      <h4 style={{ color: "rgba(61, 61, 61, 0.79)" }}>
-        {`Stacks: ${data.stacks}`}
-      </h4>
+      <h2 className="dialog-title">My Experience in {header}</h2>
+      <h4 className="dialog-stacks">{`Stacks: ${data.stacks}`}</h4>
 
-      <h3 style={{ color: "rgba(61, 61, 61, 0.82)", marginBottom: "-5px" }}>
-        Descriptions
-      </h3>
+      <h3 className="dialog-section-heading">Descriptions</h3>
 
       {!hasBullets && (
-        <p
-          style={{
-            lineHeight: 1.1,
-            color: "rgba(61, 61, 61, 0.62)",
-            fontSize: "13px",
-          }}
-        >
-          {data?.descriptions || ""}
-        </p>
+        <p className="dialog-body">{data?.descriptions || ""}</p>
       )}
 
       {hasBullets && (
-        <ul
-          style={{
-            marginTop: "8px",
-            paddingLeft: "18px",
-            lineHeight: 1.4,
-            color: "rgba(61, 61, 61, 0.62)",
-            fontSize: "13px",
-          }}
-        >
+        <ul className="dialog-bullets">
           {data.descriptions
             .filter((item) => typeof item === "string" && item.trim())
             .map((item) => (
@@ -53,7 +31,7 @@ const DialExp = ({ header, data }) => {
         </ul>
       )}
 
-      <div style={{ marginLeft: "255px", marginTop: "25px" }}>
+      <div className="dialog-footer-action">
         <Logo
           text={resumeLogo?.text}
           rep={resumeLogo?.rep}

@@ -1,13 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import { Provider } from "react-redux";
-import { createStore } from "redux";
+import "./style/tokens.css";
 import App from "./App";
-import reducers from "./reducers";
+import { NavigationProvider } from "./context/NavigationContext";
 
 ReactDOM.render(
-  <Provider store={createStore(reducers)}>
+  <NavigationProvider>
     <App />
-  </Provider>,
+  </NavigationProvider>,
   document.querySelector("#root")
 );
