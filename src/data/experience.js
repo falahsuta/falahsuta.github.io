@@ -23,8 +23,6 @@ export const EXPERIENCE_LIST = [
         "Handled day-to-day production operations, covering merchant integrations issues, incident response, downtime management, and post-mortem improvements for reducing manual operational toil.",
         "Onboarded and mentored new engineers by improving documentation, workflows, and hands-on support for live merchant issues.",
       ],
-      height: 88,
-      mobileHeight: 68,
     },
   },
   {
@@ -41,8 +39,6 @@ export const EXPERIENCE_LIST = [
         "Built job processors and alerting systems for SLA monitoring across vendors, incorporating recurring production issues into metrics and dashboards to surface delayed shipments across logistics stages.",
         "Implemented dynamic configuration rollouts using Consul KV to enable experimentation without service redeployment.",
       ],
-      height: 53,
-      mobileHeight: 52,
     },
   },
   {
@@ -58,8 +54,6 @@ export const EXPERIENCE_LIST = [
         "Maintained large-scale automated test suites using Katalon Studio (Java/Groovy).",
         "Automated payment integration tests for virtual account flows across multiple banks.",
       ],
-      height: 35,
-      mobileHeight: 34,
     },
   },
 ];

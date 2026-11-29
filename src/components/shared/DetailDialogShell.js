@@ -1,49 +1,64 @@
 import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
-import { Paper, Grid } from "@material-ui/core";
+import { Paper } from "@material-ui/core";
 
 const useStyles = makeStyles((theme) => ({
   root: {
     display: "flex",
-    flexWrap: "wrap",
-    "& > *": {
-      margin: theme.spacing(1),
-      width: theme.spacing(55),
-      height: (props) => theme.spacing(props.height),
-      borderRadius: "14px",
-      fontFamily: "Recursive",
-      fontSize: "14px",
-      userSelect: "none",
-      marginBottom: "20px",
-      "@media (max-width:430px)": {
-        width: theme.spacing(54),
-        height: (props) =>
-          theme.spacing(((props.mobileHeight ?? props.height) || 0) + props.mobileExtraHeight),
-      },
-    },
+    justifyContent: "center",
+    maxWidth: "100%",
   },
-  inner: {
-    width: "85%",
-    margin: "0 auto",
-    marginTop: "16px",
-    marginLeft: "32px",
+  paper: {
+    margin: theme.spacing(1),
+    width: (props) => `min(${props.width}px, calc(100vw - 32px))`,
+    maxWidth: "100%",
+    height: "auto",
+    maxHeight: "90vh",
+    overflow: "hidden",
+    borderRadius: "var(--radius-dialog)",
+    fontFamily: "var(--font-primary)",
+    fontSize: "14px",
+    userSelect: "none",
+    boxSizing: "border-box",
+    display: "flex",
+    flexDirection: "column",
+  },
+  body: {
+    width: "100%",
+    padding: "20px 26px 12px",
+    boxSizing: "border-box",
+    display: "flex",
+    flexDirection: "column",
+    overflowY: "auto",
+    flex: "1 1 auto",
+    minHeight: 0,
+  },
+  bodyNoFooter: {
+    paddingBottom: "22px",
+  },
+  footer: {
+    width: "100%",
+    padding: "10px 26px 18px",
+    boxSizing: "border-box",
+    display: "flex",
+    justifyContent: "flex-end",
+    alignItems: "center",
+    flexShrink: 0,
   },
 }));
 
-const DetailDialogShell = ({
-  height,
-  mobileHeight,
-  mobileExtraHeight = 2,
-  children,
-}) => {
-  const classes = useStyles({ height, mobileHeight, mobileExtraHeight });
+const DetailDialogShell = ({ width = 480, footer, children }) => {
+  const classes = useStyles({ width });
 
   return (
     <div className={classes.root}>
-      <Paper elevation={0}>
-        <Grid container direction="column" justify="center" alignItems="flex-start">
-          <div className={classes.inner}>{children}</div>
-        </Grid>
+      <Paper elevation={0} className={classes.paper}>
+        <div
+          className={`${classes.body} ${footer ? "" : classes.bodyNoFooter}`}
+        >
+          {children}
+        </div>
+        {footer && <div className={classes.footer}>{footer}</div>}
       </Paper>
     </div>
   );

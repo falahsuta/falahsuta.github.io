@@ -9,8 +9,15 @@ const DialExp = ({ header, data }) => {
 
   return (
     <DetailDialogShell
-      height={data?.height}
-      mobileHeight={data?.mobileHeight}
+      width={620}
+      footer={
+        <Logo
+          text={resumeLogo?.text}
+          rep={resumeLogo?.rep}
+          linkto={resumeLogo?.href}
+          iconClass={resumeLogo?.iconClass}
+        />
+      }
     >
       <h2 className="dialog-title">My Experience in {header}</h2>
       <h4 className="dialog-stacks">{`Stacks: ${data.stacks}`}</h4>
@@ -30,15 +37,6 @@ const DialExp = ({ header, data }) => {
             ))}
         </ul>
       )}
-
-      <div className="dialog-footer-action">
-        <Logo
-          text={resumeLogo?.text}
-          rep={resumeLogo?.rep}
-          linkto={resumeLogo?.href}
-          iconClass={resumeLogo?.iconClass}
-        />
-      </div>
     </DetailDialogShell>
   );
 };

@@ -33,25 +33,19 @@ const MobileDialExpContent = ({ header, data }) => {
 
   return (
     <DetailDialogShell
-      height={data?.mobileHeight ?? data?.height}
-      mobileHeight={data?.mobileHeight ?? data?.height}
-      mobileExtraHeight={4}
+      footer={
+        <Logo
+          text={resumeLogo?.text}
+          rep={resumeLogo?.rep}
+          linkto={resumeLogo?.href}
+          iconClass={resumeLogo?.iconClass}
+        />
+      }
     >
       <h2 className="dialog-title">My Experience in {header}</h2>
       <h4 className="dialog-stacks">{`Stacks: ${data.stacks}`}</h4>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
-        }}
-      >
-        <h3 className="dialog-section-heading" style={{ marginBottom: "-3px" }}>
-          Descriptions
-        </h3>
-      </div>
+      <h3 className="dialog-section-heading">Descriptions</h3>
 
       {!hasBullets && (
         <p className="dialog-body">
@@ -94,15 +88,6 @@ const MobileDialExpContent = ({ header, data }) => {
           </button>
         </div>
       )}
-
-      <div className="dialog-footer-action">
-        <Logo
-          text={resumeLogo?.text}
-          rep={resumeLogo?.rep}
-          linkto={resumeLogo?.href}
-          iconClass={resumeLogo?.iconClass}
-        />
-      </div>
     </DetailDialogShell>
   );
 };

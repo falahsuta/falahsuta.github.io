@@ -15,42 +15,61 @@
 }
 
 .dialog-title {
+  margin: 0 0 8px;
   color: var(--color-text-primary);
 }
 
 .dialog-stacks {
+  margin: 0 0 14px;
   color: var(--color-text-strong);
 }
 
 .dialog-section-heading {
+  margin: 14px 0 6px;
   color: var(--color-text-primary);
-  margin-bottom: -5px;
 }
 
 .dialog-body {
-  line-height: 1.1;
+  margin: 0;
+  line-height: 1.45;
   color: var(--color-text-muted);
   font-size: 13px;
 }
 
 .dialog-bullets {
-  margin-top: 8px;
+  margin: 4px 0 0;
   padding-left: 18px;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: 12.5px;
+}
+
+.dialog-bullets li + li {
+  margin-top: 3px;
+}
+
+.dialog-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 12px 0 6px;
+}
+
+.dialog-media-img {
+  max-width: 100%;
+  max-height: 180px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  cursor: pointer;
+  object-fit: contain;
 }
 
 .dialog-caption {
+  margin: 6px 0 0;
   color: var(--color-text-caption);
-  margin-left: 98px;
-  margin-bottom: -5px;
   font-size: 11px;
-}
-
-.dialog-footer-action {
-  margin-left: 255px;
-  margin-top: 25px;
+  text-align: center;
 }
 
 .dialog-pagination {

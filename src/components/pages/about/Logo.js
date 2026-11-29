@@ -31,59 +31,45 @@ const Logo = (props) => {
   }, [props.mobile]);
 
   return (
-    <>
-      <div
-        className="vert-move1"
+    <div
+      className="vert-move1"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "6px",
+        color: props.mobile
+          ? "var(--color-text-muted)"
+          : isShown
+          ? "var(--color-text-primary)"
+          : "var(--color-text-subtle)",
+        userSelect: "none",
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        lineHeight: 1,
+      }}
+      onMouseEnter={handleOpen}
+      onMouseLeave={handleClose}
+      onClick={() => window.open(props.linkto, "_blank", "noopener,noreferrer")}
+    >
+      <i
         style={{
-          color: props.mobile
-            ? "var(--color-text-muted)"
-            : isShown
-            ? "var(--color-text-primary)"
-            : "var(--color-text-subtle)",
-          userSelect: "none",
-          width: "70px",
-          height: "20px",
-          cursor: "pointer",
-          marginTop: "20px",
-          marginLeft: props.text === "Linkedin" ? "-5px" : undefined,
+          fontSize: props.mobile ? "27px" : "23px",
+          lineHeight: 1,
+          display: "inline-flex",
+          alignItems: "center",
         }}
-        onMouseEnter={handleOpen}
-        onMouseLeave={handleClose}
-        onClick={() => window.open(props.linkto, "_blank")}
+        className={getIconClassName()}
+      />
+      <span
+        style={{
+          fontSize: props.mobile ? "17px" : "14px",
+          fontFamily: "var(--font-primary)",
+          lineHeight: 1,
+        }}
       >
-        <div
-          style={{
-            fontSize: props.mobile ? "27px" : "23px",
-            marginTop: props.text === "Linkedin" ? "-2px" : undefined,
-            display: "inline-block",
-          }}
-        >
-          <div>
-            <i
-              style={{
-                display: "block",
-                marginBottom: "-39px",
-                cursor: "pointer",
-              }}
-              className={getIconClassName()}
-            ></i>
-          </div>
-        </div>
-        <span
-          style={{
-            fontSize: props.mobile ? "17px" : "14px",
-            display: "inline-block",
-            marginLeft: props.rep ? "4px" : "1px",
-            marginTop: "4px",
-            fontFamily: "Recursive",
-            position: "absolute",
-            cursor: "pointer",
-          }}
-        >
-          {props.rep ? props.rep : props.text}
-        </span>
-      </div>
-    </>
+        {props.rep ? props.rep : props.text}
+      </span>
+    </div>
   );
 };
 
