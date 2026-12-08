@@ -68,7 +68,7 @@ const ShowcaseCard = ({
       </div>
 
       <Modal open={open} onClose={() => setOpen(false)}>
-        {open && renderDialog()}
+        {renderDialog()}
       </Modal>
     </>
   );

@@ -1,7 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { CSSTransition } from "react-transition-group";
 
 const Modal = ({ open, onClose, children }) => {
+  const backdropRef = useRef(null);
+
   useEffect(() => {
     if (!open) return;
 
@@ -15,21 +18,28 @@ const Modal = ({ open, onClose, children }) => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
-
   return createPortal(
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
-      }}
+    <CSSTransition
+      in={open}
+      nodeRef={backdropRef}
+      timeout={{ enter: 260, exit: 220 }}
+      classNames="modal-slide"
+      unmountOnExit
     >
-      <div className="modal-content">{children}</div>
-    </div>,
+      <div
+        ref={backdropRef}
+        className="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            onClose();
+          }
+        }}
+      >
+        <div className="modal-content">{children}</div>
+      </div>
+    </CSSTransition>,
     document.body
   );
 };

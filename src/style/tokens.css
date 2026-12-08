@@ -168,33 +168,49 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: modalFadeIn 180ms ease-out;
+  overflow: hidden;
 }
 
 .modal-content {
   max-width: 100%;
   max-height: 100%;
-  animation: modalSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.modal-slide-enter {
+  opacity: 0;
 }
 
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.modal-slide-enter .modal-content {
+  transform: translateY(100vh);
+}
+
+.modal-slide-enter-active {
+  opacity: 1;
+  transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-slide-enter-active .modal-content {
+  transform: translateY(0);
+  transition: transform 260ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.modal-slide-exit {
+  opacity: 1;
+}
+
+.modal-slide-exit .modal-content {
+  transform: translateY(0);
+}
+
+.modal-slide-exit-active {
+  opacity: 0;
+  transition: opacity 195ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modal-slide-exit-active .modal-content {
+  transform: translateY(100vh);
+  transition: transform 220ms cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* Detail Dialog Shell */
