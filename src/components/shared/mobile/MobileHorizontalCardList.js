@@ -1,8 +1,9 @@
 import React from "react";
+import { isMobile } from "react-device-detect";
 import ScrollHorizontal from "react-scroll-horizontal";
 
 import { useTouchToWheel } from "../../../hooks";
-import MobileScrollUp from "./MobileScrollUp";
+import ScrollHint from "../ScrollHint";
 
 const MobileHorizontalCardList = ({ items, getKey, renderItem, getMargin }) => {
   const ref = useTouchToWheel();
@@ -40,7 +41,7 @@ const MobileHorizontalCardList = ({ items, getKey, renderItem, getMargin }) => {
           pointerEvents: "none",
         }}
       >
-        <MobileScrollUp />
+        <ScrollHint direction={isMobile ? "right" : "up"} />
       </div>
     </div>
   );

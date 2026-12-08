@@ -1,18 +1,18 @@
 import React from "react";
-import { isMobile } from "react-device-detect";
 
-import { useFontsReady } from "./hooks";
+import { useFontsReady, useIsCompactLayout } from "./hooks";
 import Boxer from "./components/shared/Boxer";
 import MobileApp from "./MobileApp";
 
 const App = () => {
   const fontsReady = useFontsReady();
+  const isCompact = useIsCompactLayout();
 
   if (!fontsReady) {
     return null;
   }
 
-  return <>{isMobile ? <MobileApp /> : <Boxer />}</>;
+  return <>{isCompact ? <MobileApp /> : <Boxer />}</>;
 };
 
 export default React.memo(App);

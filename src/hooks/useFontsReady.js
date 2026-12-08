@@ -6,6 +6,7 @@ const DEFAULT_FONTS = [
   '700 1em "Recursive"',
   '800 1em "Recursive"',
   '500 1em "Fira Sans Condensed"',
+  '1em "remixicon"',
 ];
 
 const useFontsReady = (timeoutMs = 3000, fonts = DEFAULT_FONTS) => {

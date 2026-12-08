@@ -1,0 +1,32 @@
+import React from "react";
+import "../../style/Scroll.css";
+
+const HINT_CONFIG = {
+  up: {
+    icons: ["ri-arrow-up-s-line", "ri-arrow-drop-up-line"],
+    label: "Scroll Up",
+    stackClass: "scroll-hint-icons--vertical",
+  },
+  right: {
+    icons: ["ri-arrow-right-s-line", "ri-arrow-drop-right-line"],
+    label: "Swipe Right",
+    stackClass: "scroll-hint-icons--horizontal",
+  },
+};
+
+const ScrollHint = ({ direction = "up", style }) => {
+  const config = HINT_CONFIG[direction] || HINT_CONFIG.up;
+
+  return (
+    <div className="scroll-hint vert-move" style={style}>
+      <span className={`scroll-hint-icons ${config.stackClass}`} aria-hidden="true">
+        {config.icons.map((iconClass) => (
+          <i key={iconClass} className={iconClass} />
+        ))}
+      </span>
+      <span className="scroll-hint-label">{config.label}</span>
+    </div>
+  );
+};
+
+export default React.memo(ScrollHint);

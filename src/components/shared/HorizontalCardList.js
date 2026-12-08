@@ -1,7 +1,7 @@
 import React from "react";
 import ScrollHorizontal from "react-scroll-horizontal";
 
-import ScrollUp from "./ScrollUp";
+import ScrollHint from "./ScrollHint";
 
 const getDefaultMargin = (index) =>
   index % 2 === 0 ? (index === 0 ? "50px 35px" : "50px 45px") : "100px 45px";
@@ -27,8 +27,14 @@ const HorizontalCardList = ({
           </div>
         ))}
       </ScrollHorizontal>
-      <div style={{ marginLeft: "220px" }}>
-        <ScrollUp />
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginTop: "32px",
+        }}
+      >
+        <ScrollHint direction="up" />
       </div>
     </div>
   );
