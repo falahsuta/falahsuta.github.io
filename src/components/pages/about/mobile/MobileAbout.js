@@ -1,10 +1,19 @@
 import React from "react";
-import MobileContentAbout from "./MobileContentAbout";
+import { ABOUT_CONTENT } from "../../../../data";
+import MobileGridOfLogo from "./MobileGridOfLogo";
 
 const MobileAbout = () => {
   return (
     <div className="m-page">
-      <MobileContentAbout nav="About Me" />
+      <div className="m-about">
+        <h2 className="m-aboutTitle">{ABOUT_CONTENT.title}</h2>
+        <div className="m-aboutDesc">{ABOUT_CONTENT.desc}</div>
+
+        <div className="m-aboutLogos">
+          <div className="m-aboutDesc">{ABOUT_CONTENT.contact}</div>
+          <MobileGridOfLogo />
+        </div>
+      </div>
     </div>
   );
 };

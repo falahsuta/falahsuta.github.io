@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { CSSTransition } from "react-transition-group";
 
 import { NAV_ITEMS, NAV_KEYS } from "../../constants/navigation";
@@ -12,6 +12,16 @@ const Sidebar = ({ canvasReady = true }) => {
   const [onMenu, setOnMenu] = useState("");
   const [icon, setIcon] = useState(false);
   const [first, setFirst] = useState(false);
+  const clickTimersRef = useRef([]);
+
+  const clearClickTimers = () => {
+    clickTimersRef.current.forEach((id) => clearTimeout(id));
+    clickTimersRef.current = [];
+  };
+
+  useEffect(() => {
+    return clearClickTimers;
+  }, []);
 
   useEffect(() => {
     if (!canvasReady) return;
@@ -22,6 +32,22 @@ const Sidebar = ({ canvasReady = true }) => {
 
     return () => clearTimeout(timer);
   }, [canvasReady]);
+
+  const handleMenuClick = (menu) => {
+    if (menu === onSelect) return;
+
+    clearClickTimers();
+    setOnSelect("");
+
+    clickTimersRef.current = [
+      setTimeout(() => setIcon(true), 200),
+      setTimeout(() => {
+        setOnSelect(menu);
+        setNav(menu);
+      }, 500),
+      setTimeout(() => setIcon(false), 900),
+    ];
+  };
 
   const menus = NAV_ITEMS.map((menu) => {
     return (
@@ -34,22 +60,7 @@ const Sidebar = ({ canvasReady = true }) => {
         onMouseLeave={() => {
           setOnMenu("");
         }}
-        onClick={() => {
-          if (onMenu !== onSelect) {
-            setTimeout(() => {
-              setIcon(true);
-            }, 200);
-            setOnSelect("");
-            setTimeout(() => {
-              setIcon(false);
-            }, 900);
-
-            setTimeout(() => {
-              setOnSelect(menu);
-              setNav(menu);
-            }, 500);
-          }
-        }}
+        onClick={() => handleMenuClick(menu)}
       >
         <span
           className={`card-text ${
