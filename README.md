@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Falah Suta** (Software Engineer), showcasing background, work experience, and projects with smooth font-gated intro animations and responsive desktop/mobile layouts.
 
-**Live:** https://falahsuta.github.io/dev
+**Live:** https://falahsuta.github.io
 
 ## Tech Stack
 
@@ -16,7 +16,7 @@ Personal portfolio website for **Falah Suta** (Software Engineer), showcasing ba
 
 ```text
 ├── index.html                   # Vite entry HTML (font preconnects & stylesheets)
-├── vite.config.js               # Vite config (base: "/dev/")
+├── vite.config.js               # Vite config (base: "/")
 ├── public/                      # Static assets (favicon, manifest, robots.txt)
 └── src/
     ├── constants/               # Navigation keys & menu items
@@ -50,7 +50,7 @@ Requires **Node.js 18+**.
 # Install dependencies
 npm install
 
-# Start local dev server (http://localhost:3006/dev/)
+# Start local dev server (http://localhost:3006/)
 npm run dev
 
 # Build production bundle into dist/
