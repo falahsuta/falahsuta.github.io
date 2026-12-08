@@ -29,7 +29,7 @@
   transform: translateY(0);
 }
 
-.m-root button,
+.m-root button:not(.showcase-card-cta):not(.dialog-pagination-btn),
 .m-root input,
 .m-root textarea,
 .m-root select {
@@ -37,7 +37,7 @@
   color: inherit;
 }
 
-.m-root button {
+.m-root button:not(.showcase-card-cta):not(.dialog-pagination-btn) {
   letter-spacing: inherit;
 }
 
