@@ -81,7 +81,6 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 });
 
 const ExpCard = (props) => {
-  const { paginateDialog = false } = props;
   const styles = useStyles();
   const [openClick, setOpenClick] = useState(false);
   const {
@@ -150,7 +149,6 @@ const ExpCard = (props) => {
           <DialExp
             header={props.header}
             data={EXPERIENCE_DETAIL_BY_HEADER[props.header]}
-            paginate={paginateDialog}
           />
         )}
       />

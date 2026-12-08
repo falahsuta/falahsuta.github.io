@@ -25,7 +25,7 @@ const useStyles = makeStyles((theme) => ({
   },
   body: {
     width: "100%",
-    padding: "20px 26px 12px",
+    padding: "38px 28px 6px",
     boxSizing: "border-box",
     display: "flex",
     flexDirection: "column",
@@ -34,11 +34,11 @@ const useStyles = makeStyles((theme) => ({
     minHeight: 0,
   },
   bodyNoFooter: {
-    paddingBottom: "22px",
+    paddingBottom: "30px",
   },
   footer: {
     width: "100%",
-    padding: "10px 26px 18px",
+    padding: "14px 28px 24px",
     boxSizing: "border-box",
     display: "flex",
     justifyContent: "flex-end",
@@ -47,7 +47,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const DetailDialogShell = ({ width = 480, footer, children }) => {
+const DetailDialogShell = ({ width = 440, footer, children }) => {
   const classes = useStyles({ width });
 
   return (

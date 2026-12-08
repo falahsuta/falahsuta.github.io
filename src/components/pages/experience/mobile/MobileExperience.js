@@ -14,7 +14,7 @@ const MobileExperience = () => {
         items={EXPERIENCE_LIST}
         getKey={(element) => element.header}
         getMargin={getExperienceMargin}
-        renderItem={(element) => <ExpCard {...element} paginateDialog />}
+        renderItem={(element) => <ExpCard {...element} />}
       />
     </div>
   );

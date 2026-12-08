@@ -5,7 +5,7 @@ import Logo from "../about/Logo";
 
 const PAGE_SIZE = 4;
 
-const DialExp = ({ header, data, paginate = false }) => {
+const DialExp = ({ header, data }) => {
   const rawDescriptions = data?.descriptions;
 
   const bulletItems = useMemo(() => {
@@ -17,8 +17,9 @@ const DialExp = ({ header, data, paginate = false }) => {
   }, [rawDescriptions]);
 
   const hasBullets = bulletItems.length > 0;
-  const totalPages =
-    paginate && hasBullets && bulletItems.length > PAGE_SIZE ? 2 : 1;
+  const totalPages = hasBullets
+    ? Math.max(1, Math.ceil(bulletItems.length / PAGE_SIZE))
+    : 1;
   const shouldPaginate = totalPages > 1;
 
   const [page, setPage] = useState(0);
@@ -34,7 +35,6 @@ const DialExp = ({ header, data, paginate = false }) => {
 
   return (
     <DetailDialogShell
-      width={paginate ? 480 : 620}
       footer={
         <Logo
           text={resumeLogo?.text}
