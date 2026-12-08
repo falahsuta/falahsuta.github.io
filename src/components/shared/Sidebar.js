@@ -13,6 +13,7 @@ const Sidebar = ({ canvasReady = true }) => {
   const [icon, setIcon] = useState(false);
   const [first, setFirst] = useState(false);
   const clickTimersRef = useRef([]);
+  const menuRef = useRef(null);
 
   const clearClickTimers = () => {
     clickTimersRef.current.forEach((id) => clearTimeout(id));
@@ -78,8 +79,16 @@ const Sidebar = ({ canvasReady = true }) => {
   });
 
   return (
-    <CSSTransition in={first} timeout={4300} classNames="first" unmountOnExit>
-      <div className="container-card">{menus}</div>
+    <CSSTransition
+      in={first}
+      nodeRef={menuRef}
+      timeout={4300}
+      classNames="first"
+      unmountOnExit
+    >
+      <div ref={menuRef} className="container-card">
+        {menus}
+      </div>
     </CSSTransition>
   );
 };

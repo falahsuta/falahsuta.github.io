@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { makeStyles } from "@material-ui/styles";
 import { CSSTransition } from "react-transition-group";
 
 import { NAV_KEYS } from "../../../constants/navigation";
@@ -11,18 +10,17 @@ import ContentProject from "../projects/ContentProject";
 import Experience from "../experience/Experience";
 import "../../../style/Content.css";
 
-const useStyles = makeStyles({
-  header: {
-    top: "110px",
-    left: "40px",
-    fontSize: "30px",
-    cursor: "normal",
-    color: "var(--color-hero)",
-    fontFamily: "var(--font-primary)",
-  },
-});
+const headerStyle = {
+  top: "110px",
+  left: "40px",
+  fontSize: "30px",
+  cursor: "default",
+  color: "var(--color-hero)",
+  fontFamily: "var(--font-primary)",
+};
 
-const paragraph = {
+const paragraphStyle = {
+  ...headerStyle,
   fontSize: "12px",
   marginTop: "95px",
   marginLeft: "41px",
@@ -34,8 +32,10 @@ const Content = ({ canvasReady = true }) => {
   const [home, setHome] = useState(false);
   const { nav } = useNavigation();
 
-  const classes = useStyles();
   const hasPlayedInitialRef = useRef(false);
+  const expRef = useRef(null);
+  const projRef = useRef(null);
+  const aboutRef = useRef(null);
 
   useEffect(() => {
     if (!canvasReady) {
@@ -66,7 +66,7 @@ const Content = ({ canvasReady = true }) => {
     <div className="content">
       {home && (
         <div>
-          <h1 className={`ml10 ${classes.header}`}>
+          <h1 className="ml10" style={headerStyle}>
             <span
               style={{ marginBottom: "10px" }}
               className="text-wrapper letters"
@@ -82,37 +82,40 @@ const Content = ({ canvasReady = true }) => {
       )}
 
       {home && (
-        <p className={`${classes.header} ml12`} style={paragraph}>
+        <p className="ml12" style={paragraphStyle}>
           {renderAnimatedChars(HOME_CONTENT.subtitle, "lettera")}
         </p>
       )}
 
       <CSSTransition
         in={nav === NAV_KEYS.EXPERIENCE}
+        nodeRef={expRef}
         timeout={4300}
         classNames="alert"
         unmountOnExit
       >
-        <div>{nav === NAV_KEYS.EXPERIENCE && <Experience />}</div>
+        <div ref={expRef}>{nav === NAV_KEYS.EXPERIENCE && <Experience />}</div>
       </CSSTransition>
 
       <CSSTransition
         in={nav === NAV_KEYS.PROJECTS}
+        nodeRef={projRef}
         timeout={4300}
         classNames="alert"
         unmountOnExit
       >
-        <div>{nav === NAV_KEYS.PROJECTS && <ContentProject />}</div>
+        <div ref={projRef}>{nav === NAV_KEYS.PROJECTS && <ContentProject />}</div>
       </CSSTransition>
 
       {nav && (
         <CSSTransition
           in={nav === NAV_KEYS.ABOUT}
+          nodeRef={aboutRef}
           timeout={4300}
           classNames="alert"
           unmountOnExit
         >
-          <div>{nav === NAV_KEYS.ABOUT && <ContentAbout />}</div>
+          <div ref={aboutRef}>{nav === NAV_KEYS.ABOUT && <ContentAbout />}</div>
         </CSSTransition>
       )}
     </div>
