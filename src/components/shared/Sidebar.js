@@ -6,14 +6,18 @@ import { useNavigation } from "../../context/NavigationContext";
 import "../../style/Sidebar.css";
 
 const Sidebar = ({ canvasReady = true }) => {
-  const { setNav } = useNavigation();
+  const { nav, setNav } = useNavigation();
 
-  const [onSelect, setOnSelect] = useState(NAV_KEYS.HOME);
+  const [onSelect, setOnSelect] = useState(nav || NAV_KEYS.HOME);
   const [onMenu, setOnMenu] = useState("");
   const [icon, setIcon] = useState(false);
   const [first, setFirst] = useState(false);
   const clickTimersRef = useRef([]);
   const menuRef = useRef(null);
+
+  useEffect(() => {
+    setOnSelect(nav || NAV_KEYS.HOME);
+  }, [nav]);
 
   const clearClickTimers = () => {
     clickTimersRef.current.forEach((id) => clearTimeout(id));
