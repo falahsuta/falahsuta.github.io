@@ -7,9 +7,9 @@ const HINT_CONFIG = {
     label: "Scroll Up",
     stackClass: "scroll-hint-icons--vertical",
   },
-  right: {
-    icons: ["ri-arrow-right-s-line", "ri-arrow-drop-right-line"],
-    label: "Swipe Right",
+  left: {
+    icons: ["ri-arrow-drop-left-line", "ri-arrow-left-s-line"],
+    label: "Swipe Left",
     stackClass: "scroll-hint-icons--horizontal",
   },
 };
