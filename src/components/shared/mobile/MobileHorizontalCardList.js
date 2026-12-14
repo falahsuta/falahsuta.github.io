@@ -13,7 +13,7 @@ const MobileHorizontalCardList = ({ items, getKey, renderItem, getMargin }) => {
     const onWheel = (e) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
-        el.scrollLeft += e.deltaY;
+        el.scrollLeft -= e.deltaY;
       }
     };
 
